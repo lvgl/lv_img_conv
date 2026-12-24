@@ -1,5 +1,6 @@
 import bsCustomFileInput from 'bs-custom-file-input';
 import { convertImageBlob } from '../lib/convert';
+import { toCIdentifier } from '../lib/helpers';
 import { ImageMode, ImageModeUtil, OutputMode } from '../lib/enums';
 import { saveAs } from 'file-saver';
 import { useArrayState, useBooleanState } from 'react-use-object-state';
@@ -31,7 +32,7 @@ function FileInputRow({ setFileList, numFiles }) {
 }
 
 function getDefaultFilename(filename) {
-    return filename.split('.')[0];
+    return toCIdentifier(filename.split('.')[0]);
 }
 
 function FileName({ name, upsert, index, filename }) {

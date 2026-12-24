@@ -1,7 +1,7 @@
 import { createCanvas, Image } from 'canvas';
 import { ImageMode, ImageModeUtil, OutputMode } from './enums';
 import { buildPalette, utils, applyPalette, distance, image } from './image-q/image-q';
-import { round_half_up, str_pad, dechex } from './helpers';
+import { round_half_up, str_pad, dechex, toCIdentifier } from './helpers';
 
 export interface ConverterOptions {
     dith?: boolean;
@@ -734,7 +734,7 @@ async function convertImageBlob(img: Image|Uint8Array, options: Partial<Converte
     }
     let c_res_array: string;
     let bin_res_blob: ArrayBuffer;
-    const out_name = options.outName;
+    const out_name = toCIdentifier(options.outName || '');
     const outputFormat: OutputMode = options.outputFormat;
     let c_creator: Converter;
     if(isImage(img, options)) {
