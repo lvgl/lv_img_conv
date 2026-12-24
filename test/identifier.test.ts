@@ -13,6 +13,6 @@ test('sanitizes hyphens in generated C identifier', async() => {
     }) as string;
     expect(cFile).toContain("LV_ATTRIBUTE_IMG_LOGO_WP");
     expect(cFile).toContain("uint8_t logo_wp_map[] = {");
-    expect(cFile).toContain("const lv_image_dsc_t logo_wp = {");
+    expect(cFile).toContain("const lv_img_dsc_t logo_wp = {");
     expect(cFile).not.toContain("logo-wp");
 });
