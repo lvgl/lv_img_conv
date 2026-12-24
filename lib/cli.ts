@@ -2,6 +2,7 @@
 
 import { convert } from './cli_helpers';
 import { ImageMode, OutputMode, BINARY_FORMAT_PREFIX, ImageModeUtil } from './enums';
+import { toCIdentifier } from './helpers';
 import fs from 'fs';
 import path from 'path';
 
@@ -58,7 +59,7 @@ function getFileName(imagePath) {
     if(lastDotPos < 0)
         lastDotPos = imagePath.length;
     
-    return imagePath.substr(0, lastDotPos);
+    return toCIdentifier(imagePath.substr(0, lastDotPos));
 }
 function getCFilePath(imagePath, outputMode) {
     return getFileName(imagePath) + '.' + (outputMode == OutputMode.C ? 'c' : 'bin');

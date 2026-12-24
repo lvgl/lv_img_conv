@@ -22,3 +22,20 @@ export function str_pad(str: string, n: number, padding: string, left?: boolean)
 export function dechex(n: number): string {
     return n.toString(16);
 }
+
+/**
+ * Turns a file name into a valid C identifier.
+ * Characters that are not allowed in a C identifier (such as hyphens,
+ * spaces, or dots) are replaced with underscores, and a leading digit
+ * is prefixed with an underscore.
+ * @param name input file name
+ * @returns a valid C identifier
+ */
+export function toCIdentifier(name: string): string {
+    let identifier = name.replace(/[^A-Za-z0-9_]/g, '_');
+    if(identifier.length == 0)
+        return 'image';
+    if(/^[0-9]/.test(identifier))
+        identifier = '_' + identifier;
+    return identifier;
+}
