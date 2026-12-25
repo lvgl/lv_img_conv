@@ -734,7 +734,6 @@ async function convertImageBlob(img: Image|Uint8Array, options: Partial<Converte
     }
     let c_res_array: string;
     let bin_res_blob: ArrayBuffer;
-    const out_name = options.outName;
     const outputFormat: OutputMode = options.outputFormat;
     let c_creator: Converter;
     if(isImage(img, options)) {
@@ -773,12 +772,13 @@ async function convertImageBlob(img: Image|Uint8Array, options: Partial<Converte
         else
             bin_res_blob = await c_creator.convert() as ArrayBuffer;
     }
-    
-    
-    if(outputFormat == OutputMode.BIN)
+
+	if(outputFormat == OutputMode.BIN)
         return bin_res_blob;
-    else
+    else {
+        const out_name = options.outName.replace(/-/g, "_");
         return c_creator.get_c_header(out_name) + c_res_array + c_creator.get_c_footer(options.cf, out_name);
+    }
 }
 
 export { convertImageBlob, Converter };
